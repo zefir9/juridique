@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unité 6.3 – La propriété. Entraînement en ligne</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #f4f7fc;
+            margin: 0;
+            padding: 20px;
+            color: #1e2b3c;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            padding: 30px 35px;
+        }
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 600;
+            color: #0b3b5c;
+            border-bottom: 3px solid #cbdff0;
+            padding-bottom: 12px;
+            margin-top: 0;
+        }
+        h2 {
+            font-size: 1.5rem;
+            color: #1f4e7a;
+            margin-top: 30px;
+            border-left: 6px solid #7aa9d0;
+            padding-left: 15px;
+        }
+        .exercice {
+            background: #f9fbfe;
+            border-radius: 18px;
+            padding: 18px 22px;
+            margin: 22px 0;
+            border: 1px solid #dde8f2;
+        }
+        .ligne {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin: 12px 0;
+            padding: 6px 0;
+            border-bottom: 1px dashed #e2eaf3;
+        }
+        .ligne:last-child {
+            border-bottom: none;
+        }
+        .fr {
+            font-weight: 600;
+            min-width: 170px;
+            color: #0b3b5c;
+        }
+        select, input[type="text"] {
+            font-size: 1rem;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid #b8cde0;
+            background: white;
+            min-width: 240px;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+        select:focus, input[type="text"]:focus {
+            outline: 2px solid #7aa9d0;
+            border-color: transparent;
+        }
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        button {
+            background: #1f4e7a;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            margin: 10px 12px 10px 0;
+            box-shadow: 0 4px 10px rgba(31,78,122,0.2);
+        }
+        button:hover {
+            background: #0f3557;
+            transform: translateY(-1px);
+        }
+        button.secondary {
+            background: #e3edf7;
+            color: #1f4e7a;
+            box-shadow: none;
+        }
+        button.secondary:hover {
+            background: #d0e0f0;
+        }
+        .resultat {
+            font-weight: 600;
+            margin-top: 8px;
+            min-height: 28px;
+        }
+        .correct {
+            color: #1d7a4c;
+        }
+        .incorrect {
+            color: #b13b3b;
+        }
+        .feedback {
+            font-size: 0.95rem;
+            margin-left: 10px;
+            font-weight: 500;
+        }
+        .def {
+            font-style: italic;
+            color: #3b5a78;
+            margin-right: 8px;
+        }
+        .flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin: 10px 0;
+        }
+        .small-note {
+            font-size: 0.9rem;
+            color: #5b6f84;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Unité 6.3 – La propriété</h1>
+    <p style="font-size:1.1rem; color:#2e4d6e;">Entraînement interactif : lexique, compréhension orale, responsabilité et droit de propriété.</p>
+
+    <!-- EXERCICE 1 -->
+    <h2>1. Lexique français–russe</h2>
+    <div class="exercice" id="ex1">
+        <p><strong>Choisissez la bonne traduction russe pour chaque terme juridique.</strong></p>
+        <div id="ex1-lignes"></div>
+        <button onclick="verifierEx1()">Vérifier</button>
+        <button class="secondary" onclick="afficherReponsesEx1()">Afficher les réponses</button>
+        <div class="resultat" id="res1"></div>
+    </div>
+
+    <!-- EXERCICE 2 (NOUVEAU) -->
+    <h2>2. Termes caractérisant les situations ou les biens</h2>
+    <div class="exercice" id="ex2">
+        <p><strong>Trouvez le terme caractérisant les situations ou les biens suivants :</strong><br>
+        <em>usus – fructus – abusus – indivision – bien immobilier – bien mobilier</em></p>
+        <div id="ex2-lignes"></div>
+        <button onclick="verifierEx2()">Vérifier</button>
+        <button class="secondary" onclick="afficherReponsesEx2()">Afficher les réponses</button>
+        <div class="resultat" id="res2"></div>
+    </div>
+
+    <!-- EXERCICE 3 (ancien 2) -->
+    <h2>3. Termes de l’expropriation (d’après l’audio)</h2>
+    <div class="exercice" id="ex3">
+        <p><strong>Associez chaque définition au terme technique correspondant.</strong></p>
+        <div id="ex3-lignes"></div>
+        <button onclick="verifierEx3()">Vérifier</button>
+        <button class="secondary" onclick="afficherReponsesEx3()">Afficher les réponses</button>
+        <div class="resultat" id="res3"></div>
+    </div>
+
+    <!-- EXERCICE 4 (ancien 3) -->
+    <h2>4. Vrai ou faux ? (document 2)</h2>
+    <div class="exercice" id="ex4">
+        <p><strong>D’après le cas pratique sur la copropriété, ces affirmations sont-elles vraies ou fausses ?</strong></p>
+        <div id="ex4-lignes"></div>
+        <button onclick="verifierEx4()">Vérifier</button>
+        <button class="secondary" onclick="afficherReponsesEx4()">Afficher les réponses</button>
+        <div class="resultat" id="res4"></div>
+    </div>
+
+    <!-- EXERCICE 5 (ancien 4) -->
+    <h2>5. Complétez avec le mot convenable</h2>
+    <div class="exercice" id="ex5">
+        <p><strong>Complétez les phrases à l’aide des mots suivants : multipropriété, clauses, viager, obligations légales.</strong></p>
+        <div id="ex5-lignes"></div>
+        <button onclick="verifierEx5()">Vérifier</button>
+        <button class="secondary" onclick="afficherReponsesEx5()">Afficher les réponses</button>
+        <div class="resultat" id="res5"></div>
+    </div>
+
+    <!-- EXERCICE 6 (ancien 5) -->
+    <h2>6. Des verbes aux noms</h2>
+    <div class="exercice" id="ex6">
+        <p><strong>Écrivez le nom correspondant à chaque verbe (avec l’article si nécessaire).</strong></p>
+        <div id="ex6-lignes"></div>
+        <button onclick="verifierEx6()">Vérifier</button>
+        <button class="secondary" onclick="afficherReponsesEx6()">Afficher les réponses</button>
+        <div class="resultat" id="res6"></div>
+    </div>
+</div>
+
+<script>
+    // ---------- EXERCICE 1 ----------
+    const termesFr = [
+        { fr: "indivision", correct: "совместная собственность" },
+        { fr: "abusus", correct: "право распоряжения" },
+        { fr: "bien immobilier", correct: "недвижимое имущество" },
+        { fr: "usus", correct: "право пользования" },
+        { fr: "fructus", correct: "право извлечения плодов" },
+        { fr: "bien mobilier", correct: "движимое имущество" }
+    ];
+    const traductions = [
+        "совместная собственность",
+        "право распоряжения",
+        "недвижимое имущество",
+        "право пользования",
+        "право извлечения плодов",
+        "движимое имущество"
+    ];
+    function construireEx1() {
+        const cont = document.getElementById('ex1-lignes');
+        cont.innerHTML = '';
+        termesFr.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = 'ligne';
+            const label = document.createElement('span');
+            label.className = 'fr';
+            label.textContent = item.fr;
+            const select = document.createElement('select');
+            select.id = `ex1-select-${idx}`;
+            const optVide = document.createElement('option');
+            optVide.value = '';
+            optVide.textContent = '-- Choisir --';
+            select.appendChild(optVide);
+            const shuffled = [...traductions].sort(() => Math.random() - 0.5);
+            shuffled.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = t;
+                opt.textContent = t;
+                select.appendChild(opt);
+            });
+            div.appendChild(label);
+            div.appendChild(select);
+            cont.appendChild(div);
+        });
+    }
+    construireEx1();
+
+    function verifierEx1() {
+        let score = 0;
+        termesFr.forEach((item, idx) => {
+            const select = document.getElementById(`ex1-select-${idx}`);
+            if (select.value === item.correct) score++;
+        });
+        const res = document.getElementById('res1');
+        res.textContent = `Score : ${score} / ${termesFr.length}`;
+        res.className = 'resultat ' + (score === termesFr.length ? 'correct' : 'incorrect');
+    }
+
+    function afficherReponsesEx1() {
+        termesFr.forEach((item, idx) => {
+            const select = document.getElementById(`ex1-select-${idx}`);
+            select.value = item.correct;
+        });
+        document.getElementById('res1').textContent = 'Réponses affichées.';
+        document.getElementById('res1').className = 'resultat';
+    }
+
+    // ---------- EXERCICE 2 (NOUVEAU) ----------
+    const situationsEx2 = [
+        { texte: "a. un bien appartient à plusieurs héritiers", correct: "indivision" },
+        { texte: "b. droit de vendre ou de donner un bien", correct: "abusus" },
+        { texte: "c. une maison, un champ, des arbres", correct: "bien immobilier" },
+        { texte: "d. droit de se servir d'un bien", correct: "usus" },
+        { texte: "e. droit de percevoir le loyer d'une maison", correct: "fructus" },
+        { texte: "f. des fauteuils de style Louis XV", correct: "bien mobilier" }
+    ];
+    const termesEx2 = ["usus", "fructus", "abusus", "indivision", "bien immobilier", "bien mobilier"];
+
+    function construireEx2() {
+        const cont = document.getElementById('ex2-lignes');
+        cont.innerHTML = '';
+        situationsEx2.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = 'ligne';
+            const span = document.createElement('span');
+            span.className = 'fr';
+            span.style.minWidth = '260px';
+            span.textContent = item.texte + ' :';
+            const select = document.createElement('select');
+            select.id = `ex2-select-${idx}`;
+            const optVide = document.createElement('option');
+            optVide.value = '';
+            optVide.textContent = '-- Choisir --';
+            select.appendChild(optVide);
+            const shuffled = [...termesEx2].sort(() => Math.random() - 0.5);
+            shuffled.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = t;
+                opt.textContent = t;
+                select.appendChild(opt);
+            });
+            div.appendChild(span);
+            div.appendChild(select);
+            cont.appendChild(div);
+        });
+    }
+    construireEx2();
+
+    function verifierEx2() {
+        let score = 0;
+        situationsEx2.forEach((item, idx) => {
+            const select = document.getElementById(`ex2-select-${idx}`);
+            if (select.value === item.correct) score++;
+        });
+        const res = document.getElementById('res2');
+        res.textContent = `Score : ${score} / ${situationsEx2.length}`;
+        res.className = 'resultat ' + (score === situationsEx2.length ? 'correct' : 'incorrect');
+    }
+
+    function afficherReponsesEx2() {
+        situationsEx2.forEach((item, idx) => {
+            const select = document.getElementById(`ex2-select-${idx}`);
+            select.value = item.correct;
+        });
+        document.getElementById('res2').textContent = 'Réponses affichées.';
+        document.getElementById('res2').className = 'resultat';
+    }
+
+    // ---------- EXERCICE 3 (ancien 2) ----------
+    const definitionsEx3 = [
+        { def: "On demande à la population concernée de donner son avis sur l'utilité de l'opération envisagée.", correct: "l'enquête d'utilité publique préalable" },
+        { def: "Une autre enquête consiste à déterminer quels sont les terrains qui devront être expropriés.", correct: "l'enquête parcellaire" },
+        { def: "Le changement de propriétaire.", correct: "le transfert de propriété" },
+        { def: "Par conciliation, sans intervention judiciaire.", correct: "l'acte de cession" },
+        { def: "Par décision de justice.", correct: "l'ordonnance d'expropriation du juge" },
+        { def: "La décision concernant le prix à payer par l'expropriant.", correct: "la fixation des indemnités d'expropriation" }
+    ];
+    const termesEx3 = [
+        "l'enquête d'utilité publique préalable",
+        "l'enquête parcellaire",
+        "le transfert de propriété",
+        "l'acte de cession",
+        "l'ordonnance d'expropriation du juge",
+        "la fixation des indemnités d'expropriation"
+    ];
+
+    function construireEx3() {
+        const cont = document.getElementById('ex3-lignes');
+        cont.innerHTML = '';
+        definitionsEx3.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = 'ligne';
+            const defSpan = document.createElement('span');
+            defSpan.className = 'def';
+            defSpan.textContent = `${idx+1}. ${item.def}`;
+            const select = document.createElement('select');
+            select.id = `ex3-select-${idx}`;
+            const optVide = document.createElement('option');
+            optVide.value = '';
+            optVide.textContent = '-- Choisir --';
+            select.appendChild(optVide);
+            const shuffled = [...termesEx3].sort(() => Math.random() - 0.5);
+            shuffled.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = t;
+                opt.textContent = t;
+                select.appendChild(opt);
+            });
+            div.appendChild(defSpan);
+            div.appendChild(select);
+            cont.appendChild(div);
+        });
+    }
+    construireEx3();
+
+    function verifierEx3() {
+        let score = 0;
+        definitionsEx3.forEach((item, idx) => {
+            const select = document.getElementById(`ex3-select-${idx}`);
+            if (select.value === item.correct) score++;
+        });
+        const res = document.getElementById('res3');
+        res.textContent = `Score : ${score} / ${definitionsEx3.length}`;
+        res.className = 'resultat ' + (score === definitionsEx3.length ? 'correct' : 'incorrect');
+    }
+
+    function afficherReponsesEx3() {
+        definitionsEx3.forEach((item, idx) => {
+            const select = document.getElementById(`ex3-select-${idx}`);
+            select.value = item.correct;
+        });
+        document.getElementById('res3').textContent = 'Réponses affichées.';
+        document.getElementById('res3').className = 'resultat';
+    }
+
+    // ---------- EXERCICE 4 (ancien 3) ----------
+    const affirmationsEx4 = [
+        { texte: "a. Le propriétaire du local commercial ne paie pas les mêmes charges que les autres copropriétaires.", correct: "F" },
+        { texte: "b. Le journal ne répond pas de façon précise à la question.", correct: "F" },
+        { texte: "c. Ne pas payer les charges de gardiennage peut s'expliquer par le fait que le local commercial a une entrée indépendante de celle de l'immeuble.", correct: "V" },
+        { texte: "d. L'arrêt du 31 janvier 1983 fait toujours autorité en matière de jurisprudence.", correct: "F" }
+    ];
+
+    function construireEx4() {
+        const cont = document.getElementById('ex4-lignes');
+        cont.innerHTML = '';
+        affirmationsEx4.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = 'ligne';
+            div.style.flexDirection = 'column';
+            div.style.alignItems = 'flex-start';
+            const p = document.createElement('p');
+            p.textContent = item.texte;
+            p.style.margin = '4px 0 8px';
+            const radioDiv = document.createElement('div');
+            radioDiv.className = 'radio-group';
+            const labelV = document.createElement('label');
+            const radioV = document.createElement('input');
+            radioV.type = 'radio';
+            radioV.name = `ex4-${idx}`;
+            radioV.value = 'V';
+            radioV.id = `ex4-v-${idx}`;
+            labelV.appendChild(radioV);
+            labelV.appendChild(document.createTextNode(' Vrai'));
+            const labelF = document.createElement('label');
+            const radioF = document.createElement('input');
+            radioF.type = 'radio';
+            radioF.name = `ex4-${idx}`;
+            radioF.value = 'F';
+            radioF.id = `ex4-f-${idx}`;
+            labelF.appendChild(radioF);
+            labelF.appendChild(document.createTextNode(' Faux'));
+            radioDiv.appendChild(labelV);
+            radioDiv.appendChild(labelF);
+            div.appendChild(p);
+            div.appendChild(radioDiv);
+            cont.appendChild(div);
+        });
+    }
+    construireEx4();
+
+    function verifierEx4() {
+        let score = 0;
+        affirmationsEx4.forEach((item, idx) => {
+            const vRadio = document.getElementById(`ex4-v-${idx}`);
+            const fRadio = document.getElementById(`ex4-f-${idx}`);
+            if (item.correct === 'V' && vRadio.checked) score++;
+            if (item.correct === 'F' && fRadio.checked) score++;
+        });
+        const res = document.getElementById('res4');
+        res.textContent = `Score : ${score} / ${affirmationsEx4.length}`;
+        res.className = 'resultat ' + (score === affirmationsEx4.length ? 'correct' : 'incorrect');
+    }
+
+    function afficherReponsesEx4() {
+        affirmationsEx4.forEach((item, idx) => {
+            const vRadio = document.getElementById(`ex4-v-${idx}`);
+            const fRadio = document.getElementById(`ex4-f-${idx}`);
+            if (item.correct === 'V') vRadio.checked = true;
+            else fRadio.checked = true;
+        });
+        document.getElementById('res4').textContent = 'Réponses affichées.';
+        document.getElementById('res4').className = 'resultat';
+    }
+
+    // ---------- EXERCICE 5 (ancien 4) ----------
+    const phrasesEx5 = [
+        { texte: "a. M. Galabert a acheté un appartement en .................... aux Iles Canaries. Il en dispose au mois de septembre.", correct: "multipropriété" },
+        { texte: "b. Plusieurs .................... du contrat n'ont pas été respectées.", correct: "clauses" },
+        { texte: "c. Mme Valbon, retraitée et sans enfants, a conclu un contrat de .................... avec un jeune couple.", correct: "viager" },
+        { texte: "d. Tout propriétaire ou locataire est tenu de respecter les .................... envers ses voisins.", correct: "obligations légales" }
+    ];
+
+    function construireEx5() {
+        const cont = document.getElementById('ex5-lignes');
+        cont.innerHTML = '';
+        phrasesEx5.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = 'ligne';
+            div.style.flexDirection = 'column';
+            div.style.alignItems = 'flex-start';
+            const p = document.createElement('p');
+            p.textContent = item.texte;
+            p.style.margin = '4px 0 8px';
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.id = `ex5-input-${idx}`;
+            input.placeholder = 'Votre réponse...';
+            input.style.width = '300px';
+            div.appendChild(p);
+            div.appendChild(input);
+            cont.appendChild(div);
+        });
+    }
+    construireEx5();
+
+    function verifierEx5() {
+        let score = 0;
+        phrasesEx5.forEach((item, idx) => {
+            const input = document.getElementById(`ex5-input-${idx}`);
+            const val = input.value.trim().toLowerCase();
+            if (val === item.correct.toLowerCase()) score++;
+        });
+        const res = document.getElementById('res5');
+        res.textContent = `Score : ${score} / ${phrasesEx5.length}`;
+        res.className = 'resultat ' + (score === phrasesEx5.length ? 'correct' : 'incorrect');
+    }
+
+    function afficherReponsesEx5() {
+        phrasesEx5.forEach((item, idx) => {
+            const input = document.getElementById(`ex5-input-${idx}`);
+            input.value = item.correct;
+        });
+        document.getElementById('res5').textContent = 'Réponses affichées.';
+        document.getElementById('res5').className = 'resultat';
+    }
+
+    // ---------- EXERCICE 6 (ancien 5) ----------
+    const verbesNomsEx6 = [
+        { verbe: "posséder", correct: "la possession" },
+        { verbe: "exproprier", correct: "l'expropriation" },
+        { verbe: "percevoir", correct: "la perception" },
+        { verbe: "dispenser", correct: "la dispense" },
+        { verbe: "répartir", correct: "la répartition" },
+        { verbe: "jouir", correct: "la jouissance" },
+        { verbe: "respecter", correct: "le respect" },
+        { verbe: "restreindre", correct: "la restriction" },
+        { verbe: "s'éteindre", correct: "l'extinction" }
+    ];
+
+    function construireEx6() {
+        const cont = document.getElementById('ex6-lignes');
+        cont.innerHTML = '';
+        verbesNomsEx6.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = 'ligne';
+            const label = document.createElement('span');
+            label.className = 'fr';
+            label.textContent = item.verbe;
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.id = `ex6-input-${idx}`;
+            input.placeholder = 'Nom correspondant...';
+            input.style.width = '250px';
+            div.appendChild(label);
+            div.appendChild(input);
+            cont.appendChild(div);
+        });
+    }
+    construireEx6();
+
+    function verifierEx6() {
+        let score = 0;
+        verbesNomsEx6.forEach((item, idx) => {
+            const input = document.getElementById(`ex6-input-${idx}`);
+            const val = input.value.trim().toLowerCase();
+            if (val === item.correct.toLowerCase()) score++;
+        });
+        const res = document.getElementById('res6');
+        res.textContent = `Score : ${score} / ${verbesNomsEx6.length}`;
+        res.className = 'resultat ' + (score === verbesNomsEx6.length ? 'correct' : 'incorrect');
+    }
+
+    function afficherReponsesEx6() {
+        verbesNomsEx6.forEach((item, idx) => {
+            const input = document.getElementById(`ex6-input-${idx}`);
+            input.value = item.correct;
+        });
+        document.getElementById('res6').textContent = 'Réponses affichées.';
+        document.getElementById('res6').className = 'resultat';
+    }
+</script>
+</body>
+</html>
